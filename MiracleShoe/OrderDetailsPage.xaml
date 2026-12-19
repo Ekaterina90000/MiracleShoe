@@ -1,0 +1,38 @@
+<Page x:Class="MiracleShoe.OrderDetailsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Состав заказа"
+      Loaded="Page_Loaded">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20">
+            <TextBlock x:Name="HeaderText" Style="{StaticResource PageTitle}"/>
+            <TextBlock x:Name="InfoText" Style="{StaticResource Body}"/>
+
+            <ItemsControl x:Name="ItemsList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Body}" VerticalAlignment="Center" Text="{Binding Text}"/>
+                            <!-- Удалять позиции может только администратор -->
+                            <Button Content="Удалить" Click="RemoveItemButton_Click"
+                                    Visibility="{Binding DataContext.AdminVisibility, RelativeSource={RelativeSource AncestorType=Page}}"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <TextBlock x:Name="TotalText" Style="{StaticResource Body}" FontSize="20"/>
+
+            <!-- Изменение даты — только для администратора -->
+            <StackPanel x:Name="DatePanel">
+                <TextBlock Style="{StaticResource Body}" Text="Дата заказа"/>
+                <StackPanel Orientation="Horizontal">
+                    <DatePicker x:Name="DateBox" Width="180" Margin="4"/>
+                    <Button Content="Сохранить дату" Click="SaveDateButton_Click"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Button Content="Назад" HorizontalAlignment="Left" Click="BackButton_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
